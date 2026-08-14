@@ -1,0 +1,81 @@
+;written by Kotaro Watanabe on 14/08/2026
+
+.program data
+
+; Reads parralel data from GP0-7 and pushes them to the ISR
+; Autopush must be enabled, with a threshold of 16
+
+.wrap_target
+
+    wait 1 pin 11   ;continue if HREF is high
+
+    wait 1 pin 9    ;continue if PCLK is high
+    in pins, 8
+    wait 0 pin 9    ;wait until PCLK low
+
+.wrap
+
+% c-sdk{
+
+//Helper function (for use in C program) to initialize this PIO program
+void data_program_init(PIO pio,uint sm, uint offset, uint pin, float div) {
+
+    // Sets up state machine and wrap target. this function is 
+    // generated in read_parallel.pio.h
+    pio_sm_config c = data_program_get_default_config(offset);
+
+    // Connect pin to IN pin ( read with 'in' instruction )
+    sm_config_set_in_pins(&c, pin);
+
+    // Connect pio to GPIO
+    pio_gpio_init(pio, pin);
+    pio_sm_set_consecutive_pindirs(pio, sm, 0, 12, false);
+
+    // Set the clock devider for the state machine
+    sm_config_set_clkdiv(&c, div);
+
+    sm_config_set_in_shift(&c, true, true, 32);//SHIFT_REG_LENGTH is 32
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_RX);
+
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_set_enabled(pio, sm, true);
+}
+
+%}
+
+.program vsync
+
+; Calls IRQ when VSYNC rises
+; DMA dir_address and PIO RX, ISR will be cleared when this IRQ is called.
+
+.wrap_target
+
+    wait 1 pin 0    ; Continue when VSYNC is high
+    irq wait 0      ; Set IRQ flag 0 to 1
+    wait 0 pin 0    ; Wait till VSYNC is low
+
+.wrap
+
+% c-sdk{
+
+//Helper function (for use in C program) to initialize this PIO program
+void vsync_program_init(PIO pio,uint sm, uint offset, uint pin, float div) {
+
+    // Sets up state machine and wrap target. this function is 
+    // generated in read_parallel.pio.h
+    pio_sm_config c = vsync_program_get_default_config(offset);
+
+    // Connect pin to IN pin ( read with 'in' instruction )
+    sm_config_set_in_pins(&c, pin);
+
+    // Connect pio to GPIO
+    pio_gpio_init(pio, pin);
+
+    // Set the clock devider for the state machine
+    sm_config_set_clkdiv(&c, div);
+
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_set_enabled(pio, sm, true);
+}
+
+%}
