@@ -64,6 +64,6 @@ Here are some things worth noting here.
 
 
 
-It is my first time to actually tackle with a well structured program like the Adafruit OV7670, and I hoped I learned a lot from this project,
+It is my first time to actually tackle a well structured program like the Adafruit OV7670, and I learned a lot from this project,
 like how sophisticated c programs use struct pointers to pass device-specific values and defs down the HAL layer, and how they try to organize things.
 It was so much fun making this, and I hope this helps some other folks trying to connect an ov7670 to a pi pico.
