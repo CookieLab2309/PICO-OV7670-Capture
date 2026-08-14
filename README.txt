@@ -2,6 +2,8 @@ This is a Raspberry Pi Pico SDK program(library) that allows it to capture a fra
 The include files are categorized by their arbituary layer.
 It uses the ov7670.c / .h files created by Adafruit (shout out a huge thanks to them! Saved tons of time with their register value arrays and process framework)
 
+
+
 [File Dependencies / Functions]
 
 Pico_Camera.c
@@ -27,12 +29,16 @@ RP2040_peripheral.pio
  One is used to set the IRQ flag (which then causes the IRQ0 interruption in the core's NVIC) when VSYNC goes up,
  and the other is used to poll data from ov7670's 8-bit parallel data bus, and then send it to the RX-FIFO.
 
+
+
 [Pin settings]
 While there is a structure that saves pin data in the Pico_Camera.c, some of them are not used.
 Here are some things worth noting here.
   The xclk, sda, scl, vref pin settings in this struct is valid, However there is a I2C_INSTANCE macro that decides which i2c instance the machine is going to use in some places, and the consistency is lost here, so keep that in mind.
   The D0-D7 pin settings is partially valid. the program reads only data[0], and assings consecutive 8 pins starting from that data[0] to be the parralel input pins, and adds 4 more so that 
   the program has access to the HREF pin. This number changes depending on how you connect the pins, but no matter what, THE DATA PINS MUST BE ADJECENT TO EACH OTHER IN ASCENDIN ORDER.
+
+
 
 
 It is my first time to actually tackle with a well strutured program like the Adafruit OV7670, and I hoped I learent a lot from this project,
