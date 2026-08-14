@@ -1,6 +1,6 @@
 This is a Raspberry Pi Pico SDK program(library) that allows it to capture a frame of data from an OV7670 image processor, and spit it out on the USB Serial.
 The include files are categorized by their arbituary layer.
-It uses the ov7670.c / .h files created by Adafruit (shout out a huge thanks to them! Saved tons of time with their register value arrays and process framework)
+It uses the ov7670.c / .h files created by Adafruit (shout out a huge thanks to them! Saved tons of time thanks to their register value arrays and process framework)
 
 
 
